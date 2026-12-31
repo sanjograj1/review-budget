@@ -1,0 +1,27 @@
+
+Fatigue 0.0: catch rate after 50 items is 95%
+Strategy               Loss per day   Minutes per day  Bad actions caught
+nothing                  $1116 ± 53                 0                  0%
+random                    $923 ± 48                26                 17%
+over $100                 $701 ± 35                24                 11%
+everything                  $47 ± 9               146                 95%
+review budget             $243 ± 17                30                 32%
+wrong signals             $265 ± 17                30                 23%
+
+Fatigue 0.005: catch rate after 50 items is 74%
+Strategy               Loss per day   Minutes per day  Bad actions caught
+nothing                  $1116 ± 53                 0                  0%
+random                    $938 ± 48                26                 16%
+over $100                 $725 ± 35                24                 10%
+everything                $450 ± 34               146                 60%
+review budget             $297 ± 23                30                 30%
+wrong signals             $321 ± 21                30                 22%
+
+Fatigue 0.02: catch rate after 50 items is 35%
+Strategy               Loss per day   Minutes per day  Bad actions caught
+nothing                  $1116 ± 53                 0                  0%
+random                    $975 ± 49                26                 12%
+over $100                 $780 ± 39                24                  8%
+everything                $851 ± 48               146                 24%
+review budget             $419 ± 28                30                 26%
+wrong signals             $409 ± 28                30                 19%
