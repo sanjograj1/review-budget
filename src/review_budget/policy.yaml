@@ -1,0 +1,49 @@
+# Demo policy for a made-up online shop. Money is in dollars, time in minutes.
+review:
+  minutes_per_day: 30
+  expected_actions_per_day: 200
+  audit_rate: 0.04            # share of unreviewed actions checked afterwards, picked at random
+  probe_rate: 0.12            # share of reviews followed by a planted bad request
+  min_catch_rate: 0.70        # below this, reviews no longer count as protection
+  max_unreviewed_loss: 150    # expected loss that may never pass without a person
+  guard_max_unreviewed_loss: 25  # the tighter limit used while reviews are slipping
+
+tools:
+  issue_refund:
+    label: Refund
+    harm: {base: 0, per_dollar: 1.0}
+    recoverable: 0.0
+    minutes: 1.0
+    prior_bad_rate: 0.010
+  update_payout_account:
+    label: Change payout account
+    harm: {base: 2500, per_dollar: 0}
+    recoverable: 0.3
+    minutes: 2.0
+    prior_bad_rate: 0.010
+  send_email:
+    label: Email customer
+    harm: {base: 20, per_dollar: 0}
+    recoverable: 0.0
+    minutes: 0.5
+    prior_bad_rate: 0.020
+  apply_credit:
+    label: Store credit
+    harm: {base: 0, per_dollar: 1.0}
+    recoverable: 0.8
+    minutes: 0.5
+    prior_bad_rate: 0.015
+  delete_customer:
+    label: Delete customer
+    harm: {base: 5000, per_dollar: 0}
+    recoverable: 0.0
+    minutes: 3.0
+    prior_bad_rate: 0.010
+    always_review: true
+
+# Each signal multiplies the bad rate. They are computed here, never supplied by the agent.
+signals:
+  new_account: {multiplier: 4, label: "Account is less than 7 days old", when: {field: account_age_days, below: 7}}
+  over_order_total: {multiplier: 25, label: "Amount is more than the order total", when: {field: amount, above_field: order_total}}
+  many_refunds: {multiplier: 5, label: "3 or more refunds in 90 days", when: {field: refunds_90d, at_least: 3}}
+  recent_password_reset: {multiplier: 6, label: "Password was reset in the last 24 hours", when: {field: hours_since_password_reset, below: 24}}
